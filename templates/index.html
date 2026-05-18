@@ -10,13 +10,13 @@
 </head>
 <body>
     <!-- Navigation Header -->
-    <nav class="navbar navbar-dark bg-dark border-bottom border-primary">
+    <nav class="navbar navbar-dark border-bottom">
         <div class="container-fluid">
-            <span class="navbar-brand mb-0 h1">
-                <i class="fas fa-heartbeat text-danger"></i>
+            <span class="navbar-brand mb-0 h1 d-flex align-items-center">
+                <i class="fas fa-heartbeat"></i>
                 Bladder Stone/Infection Detection System
             </span>
-            <span class="text-muted small">Medical Image Processing with Classical Computer Vision</span>
+            <span class="text-muted small d-none d-sm-block">Medical Image Processing with Classical Computer Vision</span>
         </div>
     </nav>
 
@@ -47,8 +47,8 @@
                         </div>
 
                         <!-- Buttons -->
-                        <div class="d-flex gap-2 mt-4">
-                            <button class="btn btn-success" id="processBtn" disabled>
+                        <div class="d-flex justify-content-center gap-3 mt-4 flex-wrap">
+                            <button class="btn btn-primary" id="processBtn" disabled>
                                 <i class="fas fa-play"></i>
                                 Process Image
                             </button>
@@ -63,9 +63,9 @@
                         </div>
 
                         <!-- Preview -->
-                        <div class="mt-4" id="previewArea" style="display: none;">
-                            <h6>Uploaded Image:</h6>
-                            <img id="previewImage" src="" alt="Preview" class="img-thumbnail" style="max-width: 300px;">
+                        <div class="mt-5 text-center" id="previewArea" style="display: none;">
+                            <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 1px;">IMAGE READY TO PROCESS</h6>
+                            <img id="previewImage" src="" alt="Preview" class="img-fluid rounded shadow" style="max-width: 350px; border: 2px solid rgba(0, 198, 255, 0.3);">
                         </div>
                     </div>
                 </div>
@@ -123,20 +123,22 @@
                             </div>
 
                             <!-- Region Details -->
-                            <div id="regionsDetail" style="display: none; margin-top: 20px;">
-                                <h6>Top Detected Regions:</h6>
-                                <table class="table table-sm table-striped">
-                                    <thead class="table-light">
-                                        <tr>
-                                            <th>#</th>
-                                            <th>Area (px)</th>
-                                            <th>Perimeter (px)</th>
-                                            <th>Circularity</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="regionsTable">
-                                    </tbody>
-                                </table>
+                            <div id="regionsDetail" style="display: none; margin-top: 30px;">
+                                <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 1px;">TOP DETECTED REGIONS</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-borderless text-center align-middle">
+                                        <thead>
+                                            <tr>
+                                                <th>#</th>
+                                                <th>Area (px)</th>
+                                                <th>Perimeter (px)</th>
+                                                <th>Circularity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="regionsTable">
+                                        </tbody>
+                                    </table>
+                                </div>
                             </div>
                         </div>
                     </div>
