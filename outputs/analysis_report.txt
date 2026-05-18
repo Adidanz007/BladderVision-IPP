@@ -1,0 +1,50 @@
+======================================================================
+BLADDER STONE/INFECTION DETECTION ANALYSIS REPORT
+======================================================================
+
+IMAGE PROPERTIES:
+  Original Size: (512, 512)
+  Input Image Path: None
+
+PROCESSING RESULTS:
+  Infection Percentage: 5.18%
+  Total Regions Detected: 3
+  Total Infected Area: 13250 pixels
+  Average Region Area: 4416 pixels
+  Largest Region: 5546 pixels
+  Smallest Region: 2754 pixels
+
+DETAILED REGION ANALYSIS:
+
+  Region 1:
+    Area: 5546 pixels
+    Perimeter: 284.49 pixels
+    Circularity: 0.8610
+    Centroid: (340, 256)
+    Bounding Box: (298, 212, 87, 88)
+
+  Region 2:
+    Area: 4950 pixels
+    Perimeter: 264.45 pixels
+    Circularity: 0.8895
+    Centroid: (169, 256)
+    Bounding Box: (131, 216, 80, 80)
+
+  Region 3:
+    Area: 2754 pixels
+    Perimeter: 197.34 pixels
+    Circularity: 0.8887
+    Centroid: (256, 170)
+    Bounding Box: (227, 140, 59, 61)
+
+======================================================================
+OUTPUT FILES GENERATED:
+======================================================================
+  - 01_complete_pipeline.png: All processing stages
+  - 02_denoising_comparison.png: Gaussian vs Median
+  - 03_enhancement_comparison.png: Different enhancement methods
+  - 04_segmentation_stages.png: Segmentation process
+  - 05_infection_heatmap.png: Intensity heatmap
+  - 06_final_report.png: Summary report
+  - stages_*.png: Individual stage results
+  - analysis_report.txt: This report
