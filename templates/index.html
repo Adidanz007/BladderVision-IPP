@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bladder Stone/Infection Detection System</title>
+    <title>Bladder Ultrasound Enhancement and Abnormality Detection</title>
     <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="{{ url_for('static', filename='css/style.css') }}" rel="stylesheet">
@@ -14,7 +14,7 @@
         <div class="container-fluid">
             <span class="navbar-brand mb-0 h1 d-flex align-items-center">
                 <i class="fas fa-heartbeat"></i>
-                Bladder Stone/Infection Detection System
+                Bladder Ultrasound Enhancement and Abnormality Detection
             </span>
             <span class="text-muted small d-none d-sm-block">Medical Image Processing with Classical Computer Vision</span>
         </div>
@@ -22,6 +22,16 @@
 
     <!-- Main Container -->
     <div class="container-fluid py-4">
+        <!-- Disclaimer -->
+        <div class="row mb-4">
+            <div class="col-lg-8 mx-auto">
+                <div class="alert alert-warning text-center fw-bold shadow-sm" style="border-radius: var(--radius-md); background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.2); color: var(--text-main);">
+                    <i class="fas fa-exclamation-triangle text-danger me-2"></i>
+                    This system performs image-processing-based suspicious region analysis only and does not provide medical diagnosis.
+                </div>
+            </div>
+        </div>
+
         <!-- Upload Section -->
         <div class="row mb-4">
             <div class="col-lg-8 mx-auto">
@@ -64,8 +74,8 @@
 
                         <!-- Preview -->
                         <div class="mt-5 text-center" id="previewArea" style="display: none;">
-                            <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 1px;">IMAGE READY TO PROCESS</h6>
-                            <img id="previewImage" src="" alt="Preview" class="img-fluid rounded shadow" style="max-width: 350px; border: 2px solid rgba(0, 198, 255, 0.3);">
+                            <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 0.05em;">IMAGE READY TO PROCESS</h6>
+                            <img id="previewImage" src="" alt="Preview" class="img-fluid rounded shadow" style="max-width: 350px;">
                         </div>
                     </div>
                 </div>
@@ -98,19 +108,19 @@
                             <div class="row text-center">
                                 <div class="col-md-3">
                                     <div class="metric-card">
-                                        <h6 class="text-muted">Regions Detected</h6>
+                                        <h6 class="text-muted">Suspicious Regions Detected</h6>
                                         <h3 class="text-primary" id="numRegions">0</h3>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="metric-card">
-                                        <h6 class="text-muted">Infection %</h6>
+                                        <h6 class="text-muted">Suspicious Region Coverage (%)</h6>
                                         <h3 class="text-danger" id="infectionPct">0%</h3>
                                     </div>
                                 </div>
                                 <div class="col-md-3">
                                     <div class="metric-card">
-                                        <h6 class="text-muted">Status</h6>
+                                        <h6 class="text-muted">Processing Status</h6>
                                         <h3 class="text-success"><i class="fas fa-check-circle"></i></h3>
                                     </div>
                                 </div>
@@ -124,20 +134,39 @@
 
                             <!-- Region Details -->
                             <div id="regionsDetail" style="display: none; margin-top: 30px;">
-                                <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 1px;">TOP DETECTED REGIONS</h6>
+                                <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 0.05em;">TOP DETECTED REGIONS</h6>
                                 <div class="table-responsive">
                                     <table class="table table-borderless text-center align-middle">
                                         <thead>
                                             <tr>
-                                                <th>#</th>
-                                                <th>Area (px)</th>
-                                                <th>Perimeter (px)</th>
-                                                <th>Circularity</th>
+                                                <th># <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
+                                                <th>Area (px) <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
+                                                <th>Perimeter (px) <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
+                                                <th>Circularity <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
                                             </tr>
                                         </thead>
                                         <tbody id="regionsTable">
                                         </tbody>
                                     </table>
+                                </div>
+                                
+                                <!-- How Region Analysis Works -->
+                                <div class="mt-4 p-4 text-start" style="background: rgba(0,0,0,0.1); border-radius: var(--radius-md); font-size: 0.9rem; border: 1px solid var(--border-color);">
+                                    <h6 class="text-primary fw-bold mb-3 d-flex align-items-center gap-2">
+                                        <i class="fas fa-info-circle"></i> How Region Analysis Works
+                                    </h6>
+                                    <ul class="mb-0 text-muted" style="list-style-type: none; padding-left: 0;">
+                                        <li class="mb-3">
+                                            <strong class="text-main" style="color: var(--text-main);">AREA (PX):</strong> Number of pixels inside detected contour. Larger area indicates larger suspicious region.
+                                        </li>
+                                        <li class="mb-3">
+                                            <strong class="text-main" style="color: var(--text-main);">PERIMETER (PX):</strong> Length of contour boundary. Helps identify irregular structures.
+                                        </li>
+                                        <li>
+                                            <strong class="text-main" style="color: var(--text-main);">CIRCULARITY:</strong> Formula: <code style="color: var(--accent-color); background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">(4 × π × Area) / (Perimeter²)</code><br>
+                                            Value near 1 indicates a circular object, while a lower value indicates an irregular/noisy object.
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         </div>
@@ -245,12 +274,12 @@
 
                         <!-- Heatmap -->
                         <div class="result-card">
-                            <div class="result-header">Infection Heatmap</div>
+                            <div class="result-header">Suspicious Region Heatmap</div>
                             <div class="result-image">
                                 <img id="img-heatmap" src="" alt="Heatmap">
                             </div>
                             <div class="result-info">
-                                <small>Intensity visualization</small>
+                                <small>Intensity visualization of abnormal patterns</small>
                             </div>
                         </div>
                     </div>
@@ -259,9 +288,12 @@
 
             <!-- Footer -->
             <div class="row mt-5">
-                <div class="col-lg-10 mx-auto text-center text-muted">
-                    <small>
-                        <i class="fas fa-info-circle"></i>
+                <div class="col-lg-10 mx-auto text-center">
+                    <p class="mb-3 text-primary" style="font-weight: 500; font-size: 1.05rem;">
+                        The system analyzes ultrasound image structures using contour analysis, thresholding, and region segmentation to identify visually suspicious regions.
+                    </p>
+                    <small class="text-muted">
+                        <i class="fas fa-check-circle text-success me-1"></i>
                         Processing completed successfully. All stages are displayed above.
                     </small>
                 </div>
