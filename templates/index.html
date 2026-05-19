@@ -10,13 +10,20 @@
 </head>
 <body>
     <!-- Navigation Header -->
-    <nav class="navbar navbar-dark border-bottom">
-        <div class="container-fluid">
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid px-4">
             <span class="navbar-brand mb-0 h1 d-flex align-items-center">
                 <i class="fas fa-heartbeat"></i>
                 Bladder Ultrasound Enhancement and Abnormality Detection
             </span>
-            <span class="text-muted small d-none d-sm-block">Medical Image Processing with Classical Computer Vision</span>
+            <div class="d-none d-lg-flex align-items-center gap-3">
+                <span style="font-size: 0.85rem; color: var(--text-muted); font-weight: 500;">
+                    Medical Image Processing
+                </span>
+                <span class="badge" style="background: rgba(37, 99, 235, 0.15); color: var(--accent-color); border: 1px solid rgba(37, 99, 235, 0.2); padding: 0.55rem 0.85rem; font-weight: 600; letter-spacing: 0.05em; border-radius: var(--radius-sm);">
+                    CLASSICAL CV
+                </span>
+            </div>
         </div>
     </nav>
 
@@ -94,85 +101,6 @@
 
         <!-- Results Section -->
         <div id="resultsSection" style="display: none;">
-            <!-- Analysis Panel -->
-            <div class="row mb-4">
-                <div class="col-lg-8 mx-auto">
-                    <div class="card glass-effect shadow-lg">
-                        <div class="card-header bg-success text-white">
-                            <h5 class="mb-0">
-                                <i class="fas fa-chart-bar"></i>
-                                Analysis Results
-                            </h5>
-                        </div>
-                        <div class="card-body">
-                            <div class="row text-center">
-                                <div class="col-md-3">
-                                    <div class="metric-card">
-                                        <h6 class="text-muted">Suspicious Regions Detected</h6>
-                                        <h3 class="text-primary" id="numRegions">0</h3>
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="metric-card">
-                                        <h6 class="text-muted">Suspicious Region Coverage (%)</h6>
-                                        <h3 class="text-danger" id="infectionPct">0%</h3>
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="metric-card">
-                                        <h6 class="text-muted">Processing Status</h6>
-                                        <h3 class="text-success"><i class="fas fa-check-circle"></i></h3>
-                                    </div>
-                                </div>
-                                <div class="col-md-3">
-                                    <div class="metric-card">
-                                        <h6 class="text-muted">Timestamp</h6>
-                                        <p class="text-muted small" id="timestamp">-</p>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Region Details -->
-                            <div id="regionsDetail" style="display: none; margin-top: 30px;">
-                                <h6 class="mb-3 text-secondary" style="font-weight: 600; letter-spacing: 0.05em;">TOP DETECTED REGIONS</h6>
-                                <div class="table-responsive">
-                                    <table class="table table-borderless text-center align-middle">
-                                        <thead>
-                                            <tr>
-                                                <th># <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
-                                                <th>Area (px) <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
-                                                <th>Perimeter (px) <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
-                                                <th>Circularity <i class="fas fa-info-circle ms-1" style="font-size: 0.8em; opacity: 0.7;"></i></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody id="regionsTable">
-                                        </tbody>
-                                    </table>
-                                </div>
-                                
-                                <!-- How Region Analysis Works -->
-                                <div class="mt-4 p-4 text-start" style="background: rgba(0,0,0,0.1); border-radius: var(--radius-md); font-size: 0.9rem; border: 1px solid var(--border-color);">
-                                    <h6 class="text-primary fw-bold mb-3 d-flex align-items-center gap-2">
-                                        <i class="fas fa-info-circle"></i> How Region Analysis Works
-                                    </h6>
-                                    <ul class="mb-0 text-muted" style="list-style-type: none; padding-left: 0;">
-                                        <li class="mb-3">
-                                            <strong class="text-main" style="color: var(--text-main);">AREA (PX):</strong> Number of pixels inside detected contour. Larger area indicates larger suspicious region.
-                                        </li>
-                                        <li class="mb-3">
-                                            <strong class="text-main" style="color: var(--text-main);">PERIMETER (PX):</strong> Length of contour boundary. Helps identify irregular structures.
-                                        </li>
-                                        <li>
-                                            <strong class="text-main" style="color: var(--text-main);">CIRCULARITY:</strong> Formula: <code style="color: var(--accent-color); background: rgba(0,0,0,0.2); padding: 2px 6px; border-radius: 4px;">(4 × π × Area) / (Perimeter²)</code><br>
-                                            Value near 1 indicates a circular object, while a lower value indicates an irregular/noisy object.
-                                        </li>
-                                    </ul>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
 
             <!-- Processing Pipeline Results Grid -->
             <div class="row">
@@ -292,7 +220,7 @@
                     <p class="mb-3 text-primary" style="font-weight: 500; font-size: 1.05rem;">
                         The system analyzes ultrasound image structures using contour analysis, thresholding, and region segmentation to identify visually suspicious regions.
                     </p>
-                    <small class="text-muted">
+                    <small style="color: #f8fafc; font-weight: 500; font-size: 0.95rem;">
                         <i class="fas fa-check-circle text-success me-1"></i>
                         Processing completed successfully. All stages are displayed above.
                     </small>
@@ -483,28 +411,6 @@
             document.getElementById('img-detected').src = results.detected;
             document.getElementById('img-heatmap').src = results.heatmap;
 
-            // Set analysis
-            document.getElementById('numRegions').textContent = analysis.num_regions;
-            document.getElementById('infectionPct').textContent = analysis.infection_percentage + '%';
-            document.getElementById('timestamp').textContent = analysis.timestamp;
-
-            // Set regions table
-            if (analysis.regions && analysis.regions.length > 0) {
-                const tbody = document.getElementById('regionsTable');
-                tbody.innerHTML = '';
-                analysis.regions.forEach(region => {
-                    const row = tbody.insertRow();
-                    row.innerHTML = `
-                        <td>${region.index}</td>
-                        <td>${region.area.toFixed(0)}</td>
-                        <td>${region.perimeter.toFixed(2)}</td>
-                        <td>${region.circularity.toFixed(4)}</td>
-                    `;
-                });
-                document.getElementById('regionsDetail').style.display = 'block';
-            } else {
-                document.getElementById('regionsDetail').style.display = 'none';
-            }
 
             // Show results section
             resultsSection.style.display = 'block';
